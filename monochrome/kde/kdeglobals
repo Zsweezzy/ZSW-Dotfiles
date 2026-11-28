@@ -1,6 +1,6 @@
 [ColorEffects:Disabled]
 ChangeSelectionColor=
-Color=56,56,56
+Color=47, 51, 77
 ColorAmount=0
 ColorEffect=0
 ContrastAmount=0.4
@@ -11,7 +11,7 @@ IntensityEffect=2
 
 [ColorEffects:Inactive]
 ChangeSelectionColor=true
-Color=112,111,110
+Color=69, 76, 101
 ColorAmount=0.025
 ColorEffect=2
 ContrastAmount=0.1
@@ -21,91 +21,106 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=189,195,199
-BackgroundNormal=30,30,32
-DecorationFocus=80,80,82
-DecorationHover=110,110,112
-ForegroundActive=61,174,233
-ForegroundInactive=127,140,141
-ForegroundLink=100,100,100
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=170,170,172
-ForegroundPositive=85,255,255
-ForegroundVisited=127,140,141
+BackgroundAlternate=121, 131, 164
+BackgroundNormal=34, 36, 54
+DecorationFocus=47, 51, 77
+DecorationHover=69, 76, 101
+ForegroundActive=130, 170, 255
+ForegroundInactive=121, 131, 164
+ForegroundLink=130, 170, 255
+ForegroundNegative=247, 118, 142
+ForegroundNeutral=255, 199, 119
+ForegroundNormal=200, 211, 245
+ForegroundPositive=158, 206, 106
+ForegroundVisited=121, 131, 164
 
 [Colors:Complementary]
-BackgroundAlternate=59,64,69
-BackgroundNormal=49,54,59
-DecorationFocus=80,80,82
-DecorationHover=80,80,82
-ForegroundActive=246,116,0
-ForegroundInactive=175,176,179
-ForegroundLink=61,174,230
-ForegroundNegative=237,21,21
-ForegroundNeutral=201,206,59
-ForegroundNormal=218,218,220
-ForegroundPositive=17,209,22
-ForegroundVisited=61,174,230
+BackgroundAlternate=47, 51, 77
+BackgroundNormal=47, 51, 77
+DecorationFocus=47, 51, 77
+DecorationHover=47, 51, 77
+ForegroundActive=255, 199, 119
+ForegroundInactive=121, 131, 164
+ForegroundLink=130, 170, 255
+ForegroundNegative=247, 118, 142
+ForegroundNeutral=158, 206, 106
+ForegroundNormal=200, 211, 245
+ForegroundPositive=158, 206, 106
+ForegroundVisited=130, 170, 255
+
+[Colors:Header]
+BackgroundAlternate=69, 76, 101
+BackgroundNormal=47, 51, 77
+DecorationFocus=47, 51, 77
+DecorationHover=69, 76, 101
+ForegroundActive=130, 170, 255
+ForegroundInactive=121, 131, 164
+ForegroundLink=130, 170, 255
+ForegroundNegative=247, 118, 142
+ForegroundNeutral=255, 199, 119
+ForegroundNormal=200, 211, 245
+ForegroundPositive=158, 206, 106
+ForegroundVisited=121, 131, 164
 
 [Colors:Selection]
-BackgroundAlternate=29,153,243
-BackgroundNormal=114,114,116
-DecorationFocus=80,80,82
-DecorationHover=110,110,112
-ForegroundActive=252,252,252
-ForegroundInactive=218,218,220
-ForegroundLink=200,200,200
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=218,218,220
-ForegroundPositive=85,255,255
-ForegroundVisited=189,195,199
+BackgroundAlternate=130, 170, 255
+BackgroundNormal=69, 76, 101
+DecorationFocus=47, 51, 77
+DecorationHover=69, 76, 101
+ForegroundActive=200, 211, 245
+ForegroundInactive=200, 211, 245
+ForegroundLink=130, 170, 255
+ForegroundNegative=247, 118, 142
+ForegroundNeutral=255, 199, 119
+ForegroundNormal=200, 211, 245
+ForegroundPositive=158, 206, 106
+ForegroundVisited=121, 131, 164
 
 [Colors:Tooltip]
-BackgroundAlternate=77,77,77
-BackgroundNormal=30,30,32
-DecorationFocus=80,80,82
-DecorationHover=110,110,112
-ForegroundActive=61,174,233
-ForegroundInactive=189,195,199
-ForegroundLink=100,100,100
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=170,170,172
-ForegroundPositive=85,255,255
-ForegroundVisited=127,140,141
+BackgroundAlternate=69, 76, 101
+BackgroundNormal=34, 36, 54
+DecorationFocus=47, 51, 77
+DecorationHover=69, 76, 101
+ForegroundActive=130, 170, 255
+ForegroundInactive=121, 131, 164
+ForegroundLink=130, 170, 255
+ForegroundNegative=247, 118, 142
+ForegroundNeutral=255, 199, 119
+ForegroundNormal=200, 211, 245
+ForegroundPositive=158, 206, 106
+ForegroundVisited=121, 131, 164
 
 [Colors:View]
-BackgroundAlternate=30,30,32
-BackgroundNormal=30,30,32
-DecorationFocus=80,80,82
-DecorationHover=110,110,112
-ForegroundActive=61,174,233
-ForegroundInactive=127,140,141
-ForegroundLink=100,100,100
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=170,170,172
-ForegroundPositive=85,255,255
-ForegroundVisited=127,140,141
+BackgroundAlternate=34, 36, 54
+BackgroundNormal=34, 36, 54
+DecorationFocus=47, 51, 77
+DecorationHover=69, 76, 101
+ForegroundActive=130, 170, 255
+ForegroundInactive=121, 131, 164
+ForegroundLink=130, 170, 255
+ForegroundNegative=247, 118, 142
+ForegroundNeutral=255, 199, 119
+ForegroundNormal=200, 211, 245
+ForegroundPositive=158, 206, 106
+ForegroundVisited=121, 131, 164
 
 [Colors:Window]
-BackgroundAlternate=189,195,199
-BackgroundNormal=30,30,32
-DecorationFocus=80,80,82
-DecorationHover=110,110,112
-ForegroundActive=61,174,233
-ForegroundInactive=127,140,141
-ForegroundLink=100,100,100
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=170,170,172
-ForegroundPositive=85,255,255
-ForegroundVisited=127,140,141
+BackgroundAlternate=121, 131, 164
+BackgroundNormal=34, 36, 54
+DecorationFocus=47, 51, 77
+DecorationHover=69, 76, 101
+ForegroundActive=130, 170, 255
+ForegroundInactive=121, 131, 164
+ForegroundLink=130, 170, 255
+ForegroundNegative=247, 118, 142
+ForegroundNeutral=255, 199, 119
+ForegroundNormal=200, 211, 245
+ForegroundPositive=158, 206, 106
+ForegroundVisited=121, 131, 164
 
 [General]
-ColorSchemeHash=51d730535134e778fe069690ae4f1f61fb700fdc
+ColorScheme=TokyoNightMoon
+ColorSchemeHash=bde14f67263cafe29b657d442bca436eeaf37b1c
 PanelOrientation=/path/to/file
 TerminalApplication=kitty
 TerminalService=kitty.desktop
@@ -125,9 +140,9 @@ Theme=YAMIS
 [KDE]
 AnimationDurationFactor=0.25
 LookAndFeelPackage=Monochrome
-contrast=4
+contrast=7
 frameContrast=0.2
-widgetStyle=Breeze
+widgetStyle=qt6ct-style
 
 [KFileDialog Settings]
 Allow Expansion=false
@@ -138,7 +153,7 @@ Show Full Path=false
 Show Inline Previews=true
 Show Preview=false
 Show Speedbar=true
-Show hidden files=false
+Show hidden files=true
 Sort by=Name
 Sort directories first=true
 Sort hidden files last=false
@@ -154,10 +169,10 @@ EnableRemoteFolderThumbnail=false
 MaximumRemoteSize=0
 
 [WM]
-activeBackground=30,30,32
-activeBlend=255,255,255
+activeBackground=47,51,77
+activeBlend=47,51,77
 activeFont=JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
-activeForeground=170,170,172
-inactiveBackground=30,30,32
-inactiveBlend=154,169,200
-inactiveForeground=120,120,122
+activeForeground=200,211,245
+inactiveBackground=47,51,77
+inactiveBlend=47,51,77
+inactiveForeground=200,211,245
