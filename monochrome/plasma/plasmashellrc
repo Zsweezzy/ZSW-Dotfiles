@@ -5,7 +5,7 @@ floating=1
 thickness=44
 
 [PlasmaViews][Panel 227]
-floating=1
+floating=0
 panelOpacity=2
 shell=org.kde.plasma.desktop
 
