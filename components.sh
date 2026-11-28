@@ -37,6 +37,7 @@ PAIRS=(
   "$HOME/.local/share/color-schemes|colorschemes"
   "$HOME/.local/share/aurorae|aurorae"
   "$HOME/.local/share/wallpapers|wallpapers"
+  "$HOME/.local/share/icons/YAMIS/apps/scalable/cachy-launcher.svg|plasma/icons/YAMIS/apps/scalable/cachy-launcher.svg"
 
   # KDE config (theme/layout only — no activity history, wallets, or session state)
   "$HOME/.config/kdeglobals|kde/kdeglobals"
