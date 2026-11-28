@@ -1,11 +1,33 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 
-# overwrite greeting
-# potentially disabling fastfetch
-#function fish_greeting
-#    # smth smth
-#end
+# fastfetch greeting; config lives in ~/.config/fastfetch.
+# The old patched-fetch setup is archived in ZSW-Dotfiles/tokyonight/extras/fetch.
+function fish_greeting
+    fastfetch
+end
 
 fish_add_path /home/maxii/.spicetify
+# ── Aliases ─────────────────────────────────────────────────────────────
+alias e exit
 
-oh-my-posh init fish --config /home/maxii/.config/oh-my-posh/bwzs.omp.json | source
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
+
+# GitHub MCP server auth for opencode's remote MCP entry.
+# Derived from the authenticated gh CLI so the token is never hardcoded.
+# Scoped to opencode instead of exported globally: config.fish is sourced for
+# the graphical session, so a global export put the token in every app's
+# environment (and every transient systemd unit's Environment=).
+function opencode --description 'opencode with the GitHub MCP token'
+    set -lx GITHUB_PERSONAL_ACCESS_TOKEN (gh auth token 2>/dev/null)
+    command opencode $argv
+end
+# Nix removed 2026-10-20: nix-daemon.sh + hm-session-vars.sh sourced here before.
+
+
+
+# Starship prompt
+if command -q starship
+    starship init fish | source
+end

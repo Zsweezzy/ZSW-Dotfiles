@@ -14,6 +14,7 @@ thickness=38
 
 [PlasmaViews][Panel 23]
 floating=1
+panelLengthMode=0
 panelOpacity=2
 shell=org.kde.plasma.desktop
 

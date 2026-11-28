@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 
 // App launcher, opened by Super+R through the bar's IPC handler.
@@ -24,21 +25,79 @@ PanelWindow {
     signal dismissed()
     property string query: ""
     property int index: 0
-    /// Filled on the first open: scanning every .desktop file is startup work
-    /// a launcher that is never opened should not pay. One of these windows
+    /// Tab toggle: reveal everything the visibility rules would hide. Reset on
+    /// every open so the launcher always starts filtered.
+    property bool showAll: false
+    /// Filled on every open: scanning every .desktop file is startup work a
+    /// launcher that is never opened should not pay, and a snapshot taken only
+    /// once hides apps installed after the first open. One of these windows
     /// exists per monitor.
     property var apps: []
+    // The desktop-entry index only starts scanning when something first
+    // touches it, and its result arrives on the next event-loop turn. Touch it
+    // here, while these windows are created at login, or the first open after
+    // boot reads the still-empty model and shows "No apps".
+    Component.onCompleted: DesktopEntries.applications
     /// Width the bar's capsule is drawing right now (see shell.qml). The card
     /// is never wider than it, so the two windows stay flush while rescaling.
     property real capsuleWidth: Tokyo.launcherWidth
+
+    /// App visibility, declared in launcher-visibility.conf next to this file.
+    /// A non-empty file is authoritative; if it is missing the built-in
+    /// defaults below keep every KDE app except Ark and the wallet out.
+    property var plasmaShared: ["org.kde.ark", "org.kde.kwalletmanager"]
+    property var hyprHidden: []
+    property var hyprShown: []
+    property var hiddenCategories: []
+
+    FileView {
+        id: visibility
+        path: Qt.resolvedUrl("launcher-visibility.conf")
+        preload: true
+        watchChanges: true
+        onFileChanged: reload()
+        onTextChanged: {
+            if (visibility.text().trim().length === 0) return;
+            const shared = [];
+            const hidden = [];
+            const shown = [];
+            const categories = [];
+            for (const line of visibility.text().split("\n")) {
+                const [kind, id] = line.trim().split(/\s+/);
+                if (!id || kind.startsWith("#")) continue;
+                if (kind === "plasma-shared") shared.push(id);
+                else if (kind === "hypr-hidden") hidden.push(id);
+                else if (kind === "hypr-shown") shown.push(id);
+                else if (kind === "hypr-hidden-category") categories.push(id);
+            }
+            root.plasmaShared = shared;
+            root.hyprHidden = hidden;
+            root.hyprShown = shown;
+            root.hiddenCategories = categories;
+        }
+    }
+
+    /// Whether the visibility rules let this entry through. `showAll` (Tab)
+    /// bypasses them without touching the config file.
+    function visible(a) {
+        if (root.showAll) return true;
+        const id = a.id || "";
+        const cats = a.categories || [];
+        const prefixed = (list) => list.some(x => id.startsWith(x));
+        if (cats.some(c => c === "KDE") && !prefixed(root.plasmaShared)) return false;
+        if (prefixed(root.hyprShown)) return true;
+        if (prefixed(root.hyprHidden)) return false;
+        return !root.hiddenCategories.some(c => cats.some(x => x === c));
+    }
 
     readonly property var matches: {
         const q = root.query.trim().toLowerCase();
         const seen = new Set();
         return root.apps
-            .filter(a => a.name && !a.noDisplay && (q === ""
+            .filter(a => a.name && a.icon && !a.noDisplay && (q === ""
                 || a.name.toLowerCase().includes(q)
                 || (a.genericName || "").toLowerCase().includes(q)))
+            .filter(a => root.visible(a))
             .sort((a, b) => a.name.localeCompare(b.name))
             .filter(a => {
                 if (seen.has(a.name)) return false;
@@ -56,9 +115,10 @@ PanelWindow {
     onOpenChanged: {
         if (!root.open) return;
         // Every open starts clean, like the fresh process this replaced.
-        if (root.apps.length === 0) root.apps = DesktopEntries.applications.values;
+        root.apps = DesktopEntries.applications.values;
         root.query = "";
         root.index = 0;
+        root.showAll = false;
         Qt.callLater(() => bodyLoader.item?.focusInput());
     }
 
@@ -192,16 +252,26 @@ PanelWindow {
                         anchors.left: parent.left
                         anchors.leftMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Apps"
-                        color: Tokyo.dim
+                        text: root.showAll ? "All" : "Apps"
+                        color: root.showAll ? Tokyo.blue : Tokyo.dim
                         font { family: Tokyo.fontFamily; pixelSize: 11; bold: true; letterSpacing: 0.5 }
+                    }
+
+                    Text {
+                        id: hint
+                        anchors.right: parent.right
+                        anchors.rightMargin: 12
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: root.showAll ? "Tab: filtered" : "Tab: all"
+                        color: Tokyo.dim
+                        font { family: Tokyo.fontFamily; pixelSize: 10 }
                     }
 
                     TextInput {
                         id: input
                         anchors.left: label.right
                         anchors.leftMargin: 10
-                        anchors.right: parent.right
+                        anchors.right: hint.left
                         anchors.rightMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
                         focus: root.open
@@ -235,6 +305,10 @@ PanelWindow {
                                 event.accepted = true;
                             } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                                 root.launch();
+                                event.accepted = true;
+                            } else if (event.key === Qt.Key_Tab) {
+                                root.showAll = !root.showAll;
+                                root.index = 0;
                                 event.accepted = true;
                             }
                         }
