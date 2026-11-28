@@ -205,10 +205,13 @@ DialogWidth=720
 
 [Containments][227][Applets][249][Configuration][General]
 favoritesPortedToKAstats=true
-icon=org.cachyos.hello
+icon=cachy-launcher
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown
 
 [Containments][227][Applets][249][Configuration][Shortcuts]
+global=Alt+F1
+
+[Containments][227][Applets][249][Shortcuts]
 global=Alt+F1
 
 [Containments][227][Applets][280]
@@ -423,10 +426,13 @@ DialogWidth=720
 [Containments][23][Applets][55][Configuration][General]
 alphaSort=true
 favoritesPortedToKAstats=true
-icon=org.cachyos.hello
+icon=cachy-launcher
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown
 
 [Containments][23][Applets][55][Configuration][Shortcuts]
+global=Alt+F1
+
+[Containments][23][Applets][55][Shortcuts]
 global=Alt+F1
 
 [Containments][23][General]
@@ -593,10 +599,13 @@ DialogWidth=720
 
 [Containments][251][Applets][273][Configuration][General]
 favoritesPortedToKAstats=true
-icon=org.cachyos.hello
+icon=cachy-launcher
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown
 
 [Containments][251][Applets][273][Configuration][Shortcuts]
+global=Alt+F1
+
+[Containments][251][Applets][273][Shortcuts]
 global=Alt+F1
 
 [Containments][251][Applets][281]
@@ -627,10 +636,10 @@ PreviewImage=/usr/share/wallpapers/cachyos-wallpapers/north.png
 SlidePaths=/usr/share/wallpapers/
 
 [Containments][43]
-ItemGeometries-1920x1080=Applet-175:640,480,640,160,0;Applet-275:1632,416,256,224,0;
+ItemGeometries-1920x1080=Applet-175:640,480,640,160,0;Applet-275:1584,416,256,224,0;
 ItemGeometries-2194x1234=Applet-176:32,416,208,224,0;Applet-175:777,480,640,160,0;
 ItemGeometries-2648x1490=
-ItemGeometriesHorizontal=Applet-175:640,480,640,160,0;Applet-275:1632,416,256,224,0;
+ItemGeometriesHorizontal=Applet-175:640,480,640,160,0;Applet-275:1584,416,256,224,0;
 activityId=027b836a-4528-4df3-9c0f-c75f899a8d7a
 formfactor=0
 immutability=1
@@ -656,7 +665,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][43][Applets][275][Configuration][General]
-color=black
+color=translucent-light
 cursorPosition=19
 fontSize=10
 noteId=0eef9339-7eaf-46e5-bbf0-98e31f08c3
