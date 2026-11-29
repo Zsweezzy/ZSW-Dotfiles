@@ -37,7 +37,9 @@ OBS's own Twitch login can't do this: their OAuth app only asks for
 So the dock uses its own Twitch app:
 
 1. https://dev.twitch.tv/console/apps → *Register your application*.
-   Any name, `OAuth Redirect URL` = `http://localhost`, category whatever.
+   Any name, `OAuth Redirect URL` = `https://localhost` (Twitch rejects plain
+   http now), category whatever, client type **Public** — the device flow
+   sends no client secret.
 2. Copy the **Client ID** (no secret needed) and paste it into the dock, then
    *Save Client ID*.
 3. *Log in with Twitch* → the dock opens `twitch.tv/activate` and shows an
