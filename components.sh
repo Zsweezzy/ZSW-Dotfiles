@@ -67,4 +67,7 @@ SHARED_PAIRS=(
 
   # Twitch chat window (OBS 33.0.3 has no working browser docks)
   "$HOME/.local/bin/twitch-chat|bin/twitch-chat"
+
+  # OBS starts at login with the replay buffer already running
+  "$HOME/.config/autostart/com.obsproject.Studio.desktop|autostart/com.obsproject.Studio.desktop"
 )
