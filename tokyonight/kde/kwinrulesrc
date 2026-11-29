@@ -1,3 +1,15 @@
 [General]
-Order=steam
-rules=
+Order=twitch-chat-rule
+
+[twitch-chat-rule]
+Description=Twitch Chat
+above=true
+aboverule=2
+position=1300,0
+positionrule=2
+size=620,1042
+sizerule=2
+skiptaskbar=true
+skiptaskbarrule=2
+wmclass=zsweezzy_chat
+wmclassmatch=2

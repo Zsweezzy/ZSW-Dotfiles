@@ -5,7 +5,7 @@ floating=1
 thickness=44
 
 [PlasmaViews][Panel 227]
-floating=1
+floating=0
 panelOpacity=2
 shell=org.kde.plasma.desktop
 
@@ -13,7 +13,8 @@ shell=org.kde.plasma.desktop
 thickness=38
 
 [PlasmaViews][Panel 23]
-floating=1
+floating=0
+panelLengthMode=0
 panelOpacity=2
 shell=org.kde.plasma.desktop
 
@@ -21,7 +22,7 @@ shell=org.kde.plasma.desktop
 thickness=34
 
 [PlasmaViews][Panel 251]
-floating=1
+floating=0
 panelOpacity=2
 shell=org.kde.plasma.desktop
 

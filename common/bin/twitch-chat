@@ -1,0 +1,11 @@
+#!/bin/sh
+# Twitch chat in its own always-on-top window.
+# OBS 33.0.3 has no working browser docks (obs-browser panel API returns null),
+# so chat runs as a separate window kept above via the KWin rule "twitch-chat".
+exec helium-browser \
+	--app='https://www.twitch.tv/popout/zsweezzy/chat?darkpopout' \
+	--class=twitch-chat \
+	--window-size=520,980 \
+	--force-device-scale-factor=1.3 \
+	--user-data-dir="$HOME/.local/share/twitch-chat" \
+	"$@"
