@@ -21,7 +21,11 @@
 
 #define MAX_BLOCKS 400
 
-static const char *DOCK_ID = "twitch-chat-dock";
+static const char *CHAT_DOCK_ID = "twitch-chat-dock";
+static const char *INFO_DOCK_ID = "twitch-stream-info";
+
+// stream-info.cpp
+QWidget *create_stream_info();
 
 class TwitchChat : public QWidget {
 public:
@@ -123,16 +127,10 @@ private:
 	QString buffer;
 };
 
-static void frontend_event(enum obs_frontend_event event, void *)
+static void add_dock(const char *id, const char *title, QWidget *widget)
 {
-	static bool added = false;
-	if (event != OBS_FRONTEND_EVENT_FINISHED_LOADING || added)
-		return;
-	added = true;
-
-	auto *chat = new TwitchChat();
-	if (!obs_frontend_add_dock_by_id(DOCK_ID, "Twitch Chat", chat)) {
-		delete chat;
+	if (!obs_frontend_add_dock_by_id(id, title, widget)) {
+		delete widget;
 		return;
 	}
 
@@ -141,8 +139,8 @@ static void frontend_event(enum obs_frontend_event event, void *)
 	const QString config = qEnvironmentVariable("XDG_CONFIG_HOME", QDir::homePath() + "/.config");
 	QSettings settings(config + "/obs-studio/user.ini", QSettings::IniFormat);
 	const QByteArray layout = QByteArray::fromBase64(settings.value("BasicWindow/DockState").toByteArray());
-	if (!layout.contains(DOCK_ID)) {
-		auto *dock = qobject_cast<QDockWidget *>(chat->parentWidget());
+	if (!layout.contains(id)) {
+		auto *dock = qobject_cast<QDockWidget *>(widget->parentWidget());
 		if (dock) {
 			QTimer::singleShot(0, dock, [dock] {
 				dock->toggleViewAction()->trigger();
@@ -150,6 +148,17 @@ static void frontend_event(enum obs_frontend_event event, void *)
 			});
 		}
 	}
+}
+
+static void frontend_event(enum obs_frontend_event event, void *)
+{
+	static bool added = false;
+	if (event != OBS_FRONTEND_EVENT_FINISHED_LOADING || added)
+		return;
+	added = true;
+
+	add_dock(CHAT_DOCK_ID, "Twitch Chat", new TwitchChat());
+	add_dock(INFO_DOCK_ID, "Stream Info", create_stream_info());
 }
 
 OBS_DECLARE_MODULE()
