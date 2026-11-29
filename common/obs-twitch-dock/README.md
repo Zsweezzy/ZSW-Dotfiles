@@ -23,8 +23,9 @@ docks do their network work in small python helpers:
 ./build.sh          # builds and installs into ~/.config/obs-studio/plugins
 ```
 
-Restart OBS. Both docks appear in the right column on first run and are part of
-the saved layout afterwards; they are also in the *Docks* menu.
+Restart OBS. Both docks are placed in the right column beside the preview on
+every start — `SideDocks=false` in `user.ini` keeps that column out of the
+bottom row. They are also in the *Docks* menu.
 
 Needs `simde` installed — OBS's public headers include `simde/x86/sse2.h`, and
 Arch only lists simde as a make-dependency of obs-studio.

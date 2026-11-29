@@ -7,12 +7,10 @@
 #include <obs-frontend-api.h>
 
 #include <QAction>
-#include <QDir>
 #include <QDockWidget>
 #include <QFont>
 #include <QProcess>
 #include <QScrollBar>
-#include <QSettings>
 #include <QTextBrowser>
 #include <QTextCursor>
 #include <QTimer>
@@ -134,19 +132,14 @@ static void add_dock(const char *id, const char *title, QWidget *widget)
 		return;
 	}
 
-	// First run: the dock starts hidden, so show it once. After that the
-	// saved layout decides.
-	const QString config = qEnvironmentVariable("XDG_CONFIG_HOME", QDir::homePath() + "/.config");
-	QSettings settings(config + "/obs-studio/user.ini", QSettings::IniFormat);
-	const QByteArray layout = QByteArray::fromBase64(settings.value("BasicWindow/DockState").toByteArray());
-	if (!layout.contains(id)) {
-		auto *dock = qobject_cast<QDockWidget *>(widget->parentWidget());
-		if (dock) {
-			QTimer::singleShot(0, dock, [dock] {
-				dock->toggleViewAction()->trigger();
-				dock->setFloating(false); // add_dock_by_id floats it; dock it right
-			});
-		}
+	// add_dock_by_id leaves the dock floating; dock it into the right column,
+	// which is the row beside the preview, not the bottom row.
+	auto *dock = qobject_cast<QDockWidget *>(widget->parentWidget());
+	if (dock) {
+		QTimer::singleShot(0, dock, [dock] {
+			dock->setFloating(false);
+			dock->setVisible(true);
+		});
 	}
 }
 
