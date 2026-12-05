@@ -40,3 +40,22 @@ done
 for pair in "${SHARED_PAIRS[@]}"; do
   apply_pair "$REPO/common/${pair#*|}" "${pair%%|*}"
 done
+
+# Rust apps (apps/<name>/): build once, ship the binary to the quickshell
+# scripts dirs, because the QML resolves it as <scriptDir>/<name>.
+for app in "$REPO"/apps/*/; do
+  [[ -d "$app" ]] || continue
+  name="$(basename "$app")"
+  if ! command -v cargo >/dev/null; then
+    echo "warn: cargo missing, $name not built" >&2
+    continue
+  fi
+  target="${XDG_CACHE_HOME:-$HOME/.cache}/zsw-dotfiles/$name"
+  if ( cd "$app" && CARGO_TARGET_DIR="$target" cargo build --release --quiet ); then
+    for scripts in "$HOME/.config/quickshell/ZSW-Quickshell"/*/scripts; do
+      [[ -d "$scripts" ]] && install -m755 "$target/release/$name" "$scripts/$name"
+    done
+  else
+    echo "warn: build failed: $name" >&2
+  fi
+done

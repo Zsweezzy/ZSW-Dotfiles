@@ -9,7 +9,7 @@
 //      own natural size if that is smaller than the box. An icon is never blown
 //      up past the pixels it has; that is the whole of the blur.
 //   2. Otherwise the icon is resolved by *name* through the store's theme map
-//      (scripts/notify-icons.py), which holds the asset the freedesktop lookup
+//      (scripts/notify-icons), which holds the asset the freedesktop lookup
 //      would pick for a 40px box: the exact-size PNG, else the scalable SVG.
 //      Qt 6 no longer has a QML type for this — Qt.labs.platform's IconImage
 //      was removed — so the map is built once at startup instead.
