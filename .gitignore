@@ -13,9 +13,8 @@
 *~
 *.swp
 *.state
-# OBS writes these next to the real collection on every save
+# Backup files written next to the originals
 **/*.json.bak
 
 # Rust build output
 apps/*/target/
-common/obs-twitch-dock/rust/target/

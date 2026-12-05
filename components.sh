@@ -56,18 +56,4 @@ PAIRS=(
 # differ). backup.sh and apply.sh handle both arrays.
 SHARED_PAIRS=(
   "$HOME/.config/quickshell/ZSW-Quickshell|quickshell/ZSW-Quickshell"
-
-  # OBS Studio (profile "Vice"): 4K60 HEVC recording, 1080p Twitch stream.
-  # service.json is deliberately not mapped — it holds the Twitch stream key.
-  "$HOME/.config/obs-studio/basic/profiles/Vice/basic.ini|obs-studio/profiles/Vice/basic.ini"
-  "$HOME/.config/obs-studio/basic/profiles/Vice/streamEncoder.json|obs-studio/profiles/Vice/streamEncoder.json"
-  "$HOME/.config/obs-studio/basic/profiles/Vice/recordEncoder.json|obs-studio/profiles/Vice/recordEncoder.json"
-  "$HOME/.config/obs-studio/basic/scenes|obs-studio/scenes"
-  "$HOME/.config/obs-studio/user.ini|obs-studio/user.ini"
-
-  # Twitch chat window (OBS 33.0.3 has no working browser docks)
-  "$HOME/.local/bin/twitch-chat|bin/twitch-chat"
-
-  # OBS starts at login with the replay buffer already running
-  "$HOME/.config/autostart/com.obsproject.Studio.desktop|autostart/com.obsproject.Studio.desktop"
 )
