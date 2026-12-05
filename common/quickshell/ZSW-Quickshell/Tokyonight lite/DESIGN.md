@@ -310,7 +310,7 @@ service only hands out live objects, and it is the history the centre reads.
 - **The bell** opens `NotificationsPanel` as an ordinary island flyout, and its
   badge is `store.unread`. Opening the centre marks everything read; DND and
   CLEAR ALL are in its header.
-- **Rows** carry the app, its icon (`scripts/notify-icons.py`), a relative
+- **Rows** carry the app, its icon (`scripts/notify-icons`), a relative
   timestamp, and the notification's actions while the daemon still holds the
   live object. Once it is gone the row stays, without buttons.
 - **Toasts** are one `Toast` popup per bar window, top-right, capped at four

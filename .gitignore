@@ -15,3 +15,6 @@
 *.state
 # OBS writes these next to the real collection on every save
 **/*.json.bak
+
+# Rust build output
+apps/*/target/

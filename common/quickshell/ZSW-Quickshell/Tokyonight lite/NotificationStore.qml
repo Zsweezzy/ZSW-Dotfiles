@@ -75,7 +75,7 @@ Scope {
 
     // ---------- icon names ----------
     /// icon name -> absolute path of the asset the theme would pick for a 40px
-    /// box. Built once by scripts/notify-icons.py, which does the freedesktop
+    /// box. Built once by scripts/notify-icons, which does the freedesktop
     /// lookup that Qt 6 no longer exposes to QML.
     property var icons: ({})
 
@@ -93,7 +93,7 @@ Scope {
 
     Poll {
         id: iconReader
-        command: [Tokyo.scriptDir + "/notify-icons.py", "40"]
+        command: [Tokyo.scriptDir + "/notify-icons", "40"]
         interval: Perf.ms(600000)
         onResult: line => {
             try {
