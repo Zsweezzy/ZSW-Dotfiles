@@ -1,0 +1,14 @@
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/3de9544f0b63963d/out/serde-3de9544f0b63963d.d: /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/2045ac00ed543e8b/out/private.rs
+
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/3de9544f0b63963d/out/libserde-3de9544f0b63963d.rlib: /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/2045ac00ed543e8b/out/private.rs
+
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/3de9544f0b63963d/out/libserde-3de9544f0b63963d.rmeta: /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/2045ac00ed543e8b/out/private.rs
+
+/home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/home/maxii/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/2045ac00ed543e8b/out/private.rs:
+
+# env-dep:OUT_DIR=/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/rust/target/debug/build/serde/2045ac00ed543e8b/out

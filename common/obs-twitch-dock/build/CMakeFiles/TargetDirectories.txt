@@ -1,0 +1,9 @@
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/obs-twitch-dock.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/edit_cache.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/rebuild_cache.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/list_install_components.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/install.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/install/local.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/install/strip.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/obs-twitch-dock_autogen_timestamp_deps.dir
+/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/CMakeFiles/obs-twitch-dock_autogen.dir

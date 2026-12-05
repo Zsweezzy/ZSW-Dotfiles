@@ -1,0 +1,3 @@
+# Hashes of file build rules.
+a2149e2600080eed5ca48bca18304a19 CMakeFiles/obs-twitch-dock_autogen
+af91f99c55430d010bd4bb9ae88552fe obs-twitch-dock_autogen/timestamp

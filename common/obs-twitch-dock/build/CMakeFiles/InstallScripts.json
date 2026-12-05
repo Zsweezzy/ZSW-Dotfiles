@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/maxii/projects/ZSW-Dotfiles/common/obs-twitch-dock/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
