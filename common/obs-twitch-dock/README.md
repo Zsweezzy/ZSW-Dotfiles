@@ -8,14 +8,14 @@ Two OBS docks for the `zsweezzy` channel:
 OBS 33.0.3 ships `obs-browser` 2.27.6, whose panel API returns null on this
 machine, so *Docks → Custom Browser Docks* never appears and no browser dock
 can load. Qt's own socket stack also never completes a connect here, so both
-docks do their network work in small python helpers:
+docks do their network work in two small Rust helpers:
 
 | File | Role |
 |---|---|
 | `chat-dock.cpp` | OBS plugin, registers both docks, renders chat |
-| `stream-info.cpp` | Stream Info form, talks to the python helper |
-| `chat-relay.py` | read-only IRC client (anonymous `justinfan` login) |
-| `twitch-info.py` | Twitch device login + Helix `channels` GET/PATCH |
+| `stream-info.cpp` | Stream Info form, talks to the `twitch-info` helper |
+| `rust/src/bin/chat-relay.rs` | read-only IRC client (anonymous `justinfan` login) |
+| `rust/src/bin/twitch-info.rs` | Twitch device login + Helix `channels` GET/PATCH |
 
 ## Build / install
 
@@ -28,7 +28,8 @@ every start — `SideDocks=false` in `user.ini` keeps that column out of the
 bottom row. They are also in the *Docks* menu.
 
 Needs `simde` installed — OBS's public headers include `simde/x86/sse2.h`, and
-Arch only lists simde as a make-dependency of obs-studio.
+Arch only lists simde as a make-dependency of obs-studio. The helpers are Rust,
+so `cargo` is needed too; `build.sh` builds them into the plugin's data dir.
 
 ## Stream Info setup (once)
 

@@ -18,3 +18,4 @@
 
 # Rust build output
 apps/*/target/
+common/obs-twitch-dock/rust/target/

@@ -1,5 +1,5 @@
 // Stream Info dock: edit the Twitch title, category and tags without leaving
-// OBS. All HTTP goes through twitch-info.py because Qt's socket stack never
+// OBS. All HTTP goes through twitch-info because Qt's socket stack never
 // completes a connect on this machine.
 #include <obs-module.h>
 
@@ -77,15 +77,15 @@ public:
 private:
 	void run(const QStringList &arguments)
 	{
-		char *script = obs_module_file("twitch-info.py");
+		char *script = obs_module_file("twitch-info");
 		if (!script) {
-			status->setText(QStringLiteral("twitch-info.py missing from the plugin"));
+			status->setText(QStringLiteral("twitch-info missing from the plugin"));
 			return;
 		}
 
 		auto *process = new QProcess(this);
-		process->setProgram(QStringLiteral("python3"));
-		process->setArguments(QStringList{QString::fromUtf8(script)} + arguments);
+		process->setProgram(QString::fromUtf8(script));
+		process->setArguments(arguments);
 		bfree(script);
 
 		setBusy(true);
@@ -102,7 +102,7 @@ private:
 			process->deleteLater();
 		});
 		connect(process, &QProcess::errorOccurred, process, [this](QProcess::ProcessError) {
-			status->setText(QStringLiteral("could not run python3"));
+			status->setText(QStringLiteral("could not run twitch-info"));
 			setBusy(false);
 		});
 		process->start();

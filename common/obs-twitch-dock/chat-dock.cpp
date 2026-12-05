@@ -1,7 +1,7 @@
 // Twitch chat as a real OBS dock.
 // OBS 33.0.3's built-in browser docks are dead here (obs-browser returns a
 // null panel), and Qt's socket stack never completes a connect on this
-// machine, so chat is read by a small python relay and piped in.
+// machine, so chat is read by a small Rust relay and piped in.
 // Read-only: sending needs an OAuth token, so type in the browser instead.
 #include <obs-module.h>
 #include <obs-frontend-api.h>
@@ -57,12 +57,12 @@ public:
 private:
 	void start()
 	{
-		char *script = obs_module_file("chat-relay.py");
+		char *script = obs_module_file("chat-relay");
 		if (!script) {
-			status(QStringLiteral("chat-relay.py missing from the plugin"));
+			status(QStringLiteral("chat-relay missing from the plugin"));
 			return;
 		}
-		relay->start(QStringLiteral("python3"), {QString::fromUtf8(script), channel});
+		relay->start(QString::fromUtf8(script), {channel});
 		bfree(script);
 	}
 
