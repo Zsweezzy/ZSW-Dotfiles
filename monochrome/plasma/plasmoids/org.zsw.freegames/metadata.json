@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Zsweezzy"
+            }
+        ],
+        "Category": "Application",
+        "Description": "Zeigt aktuell kostenlose Spiele (100 % Rabatt) bei Steam und Epic Games",
+        "Icon": "applications-games",
+        "Id": "org.zsw.freegames",
+        "License": "MIT",
+        "Name": "Gratis-Spiele",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
