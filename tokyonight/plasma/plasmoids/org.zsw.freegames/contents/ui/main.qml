@@ -11,7 +11,9 @@ PlasmoidItem {
     id: root
 
     readonly property string scriptPath: decodeURIComponent(Qt.resolvedUrl("../scripts/freegames.py").toString().replace("file://", ""))
-    readonly property string command: "python3 '" + scriptPath + "'"
+    property int refreshNonce: 0
+    // The data engine caches per source string, so a reconnect alone returns stale output.
+    readonly property string command: "python3 '" + scriptPath + "'" + (refreshNonce > 0 ? " # " + refreshNonce : "")
     readonly property bool onDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
 
     // A desktop applet shows its compact representation unless told otherwise.
@@ -65,8 +67,10 @@ PlasmoidItem {
     }
 
     function refresh() {
-        executor.disconnectSource(root.command)
-        executor.connectSource(root.command)
+        const previous = root.command
+        executor.disconnectSource(previous)
+        executor.removeSource(previous)
+        root.refreshNonce += 1
     }
 
     P5Support.DataSource {
