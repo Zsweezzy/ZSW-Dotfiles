@@ -122,7 +122,7 @@ Item {
             Layout.fillHeight: true
             Layout.margins: Kirigami.Units.largeSpacing
             visible: page.gameCount === 0
-            text: page.statusText === "" ? "Lade Gratis-Spiele …" : "Gerade keine Gratis-Spiele."
+            text: page.errorText !== "" ? "Keine Daten verfügbar." : (page.statusText === "" ? "Lade Gratis-Spiele …" : "Gerade keine Gratis-Spiele.")
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             wrapMode: Text.WordWrap

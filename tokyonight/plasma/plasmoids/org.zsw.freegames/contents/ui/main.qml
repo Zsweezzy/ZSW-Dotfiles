@@ -82,6 +82,14 @@ PlasmoidItem {
         }
     }
 
+    // On early boot DNS may not be ready yet; don't wait an hour to recover.
+    Timer {
+        interval: 2 * 60 * 1000
+        repeat: true
+        running: root.errorText !== ""
+        onTriggered: root.refresh()
+    }
+
     compactRepresentation: Item {
         Layout.minimumWidth: Kirigami.Units.iconSizes.medium
         Layout.minimumHeight: Kirigami.Units.iconSizes.medium
