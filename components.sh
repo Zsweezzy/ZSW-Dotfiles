@@ -13,7 +13,7 @@ PAIRS=(
   # GTK
   "$HOME/.config/gtk-3.0|gtk/gtk-3.0"
   "$HOME/.config/gtk-4.0|gtk/gtk-4.0"
-  "$HOME/.gtkrc-2.0|gtk/.gtkrc-2.0"
+  "$HOME/.config/gtk-2.0/gtkrc|gtk/.gtkrc-2.0"
 
   # Editors / apps
   "$HOME/.config/nvim|nvim"

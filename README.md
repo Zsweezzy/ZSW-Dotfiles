@@ -30,7 +30,7 @@ clean drag-and-drop:
 ~/.local/share/color-schemes        -> tokyonight/colorschemes
 ~/.spicetify/Themes                 -> tokyonight/spicetify/workspace/Themes
 ~/.config/spicetify/config-xpui.ini -> tokyonight/spicetify/config/config-xpui.ini
-~/.gtkrc-2.0                        -> tokyonight/gtk/.gtkrc-2.0
+~/.config/gtk-2.0/gtkrc              -> tokyonight/gtk/.gtkrc-2.0
 ```
 
 Components that pull from more than one home path keep their source-dir name
@@ -46,7 +46,7 @@ inside the folder (`gtk/gtk-3.0`, `gtk/gtk-4.0`), and `spicetify` uses
 | `colorschemes` | `~/.local/share/color-schemes` |
 | `fastfetch` | `~/.config/fastfetch` |
 | `fish` | `~/.config/fish` |
-| `gtk` | `~/.config/gtk-3.0`, `~/.config/gtk-4.0` (as `gtk-3.0/`, `gtk-4.0/`) and `~/.gtkrc-2.0` |
+| `gtk` | `~/.config/gtk-3.0`, `~/.config/gtk-4.0` (as `gtk-3.0/`, `gtk-4.0/`) and `~/.config/gtk-2.0/gtkrc` |
 | `kde` | loose KDE config files in `~/.config` (kdeglobals, kwinrc, …) |
 | `kitty` | `~/.config/kitty` |
 | `mpv` | `~/.var/app/io.mpv.Mpv/config/mpv` (Flatpak; tokyonight only) |
