@@ -1,0 +1,11 @@
+# Theme-generated files and runtime state. `~/.local/bin/theme` writes these;
+# they are not managed here (see docs/chezmoi-migration.md).
+.config/kitty/current-theme.conf
+.config/fastfetch/config.jsonc
+.config/fish/fish_variables
+.config/nvim/lua/plugins/theme.lua
+.config/gtk-3.0
+.config/gtk-4.0
+.local/share/color-schemes
+.config/quickshell/ZSW-Quickshell/*/ThemeColors.qml
+.config/quickshell/ZSW-Quickshell/*/scripts/notify-icons*
