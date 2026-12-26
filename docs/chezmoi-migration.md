@@ -23,10 +23,13 @@ document records the target design, the file mapping, and the steps taken.
   `plasma/wallpapers` was skipped.
 - Theme-generated paths are excluded via `home/.chezmoiignore`; hybrid
   Spicetify files remain managed seeds.
-- Open blocker: the theme system (`~/.config/themes`, `~/.local/lib/theme`,
-  `~/.local/bin/theme`) is still not captured in `ZSW-CachyOSRebuild` or live
-  `$HOME`, so fresh restores cannot regenerate the excluded theme outputs
-  until it is restored/captured.
+- Theme system restored into `ZSW-CachyOSRebuild` selectively from `c902aec^`
+  (without the unrelated `MrCode`/live-capture changes in `c902aec`):
+  `~/.config/themes`, `~/.local/lib/theme`, `~/.local/share/themes`, and
+  `~/.local/bin/theme` (current XDG-aware version) are tracked and captured in
+  `manifest/home-paths.txt`, so fresh restores can regenerate the excluded
+  theme outputs. The starship template matches the live wedge format and uses
+  `$version` instead of a hard-coded Node package version.
 - Replaced the old `apply.sh` build step with
   `home/run_onchange_after_zsw-build-apps.sh.tmpl`; `apply.sh` is now a thin
   `chezmoi --source "$REPO" apply` shim.
@@ -185,9 +188,9 @@ next `chezmoi apply` does not revert the new `color_scheme` /
 `[Zsweezzy]` block. All other theme output is excluded from chezmoi.
 
 Excluded outputs only work if the theme system (`~/.config/themes` +
-`~/.local/lib/theme`) is restorable. Today it is tracked by no repo. Capture
-it in ZSW-CachyOSRebuild before relying on a fresh restore, and run
-`theme <slug>` after chezmoi apply.
+`~/.local/lib/theme` + `~/.local/bin/theme` + `~/.local/share/themes`) is
+restorable. It is captured by `ZSW-CachyOSRebuild`; after `chezmoi apply`
+run `theme set <slug>` if the generated outputs need regenerating.
 
 ## Phases
 
