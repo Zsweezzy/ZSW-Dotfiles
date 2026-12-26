@@ -8,10 +8,7 @@ Chezmoi source state for one CachyOS desktop. Read this before touching files.
   (`dot_config/...`, `dot_local/...`, `dot_gtkrc-2.0`, `dot_spicetify/...`).
 - `home/.chezmoiignore` lists theme-generated and runtime paths that chezmoi
   must not manage.
-- `home/run_onchange_after_zsw-build-apps.sh.tmpl` builds `apps/*` and installs
-  the binaries into the Quickshell `scripts/` dirs on apply.
-- `apps/` holds Rust helpers (`notify-icons`); `docs/` holds the migration
-  record. Both stay outside `home/`.
+- `docs/` holds the migration record. It stays outside `home/`.
 - `apply.sh` is a thin `chezmoi --source <repo> apply` compatibility shim.
 
 ## Sync direction
@@ -32,8 +29,6 @@ Do not duplicate these here; they live in their own repos or systems:
 | Path | Owner |
 |---|---|
 | `~/.config/themes`, `~/.local/bin/theme`, `~/.local/lib/theme` | `ZSW-CachyOSRebuild` |
-| `~/.config/hypr` | `ZSW-CachyOSRebuild/home` |
-| `~/.config/quickshell` | this repo (`home/dot_config/quickshell/ZSW-Quickshell`) |
 | `~/.config/opencode` | `Zsweezzy/ZSW-OpencodeBackup` |
 | `/etc`, root tweaks, GameMode, sysctls | `Zsweezzy/ZSW-CachyOSRebuild` |
 

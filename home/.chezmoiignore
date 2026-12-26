@@ -7,5 +7,3 @@
 .config/gtk-3.0
 .config/gtk-4.0
 .local/share/color-schemes
-.config/quickshell/ZSW-Quickshell/*/ThemeColors.qml
-.config/quickshell/ZSW-Quickshell/*/scripts/notify-icons*
