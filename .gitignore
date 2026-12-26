@@ -1,6 +1,5 @@
 # Spicetify generated/binaries (regenerate with `spicetify apply`; token
-# files live in ~/.spicetify). `**/` makes these match inside every theme's
-# spicetify component folder (e.g. bwzs/spicetify/workspace/…).
+# files live in ~/.spicetify).
 **/spicetify/spicetify
 **/spicetify/globals.d.ts
 **/spicetify/css-map.json
@@ -18,3 +17,5 @@
 
 # Rust build output
 apps/*/target/
+common/*/rust/target/
+common/*/build/

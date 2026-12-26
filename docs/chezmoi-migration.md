@@ -1,8 +1,35 @@
 # Chezmoi migration plan
 
-Status: **draft / proposed** — nothing in `$HOME` has been changed. Chezmoi
-v2.75.0 is installed (`extra/chezmoi`). This document records the target
-design, the file mapping, and the steps to execute it.
+Status: **executed 2026-12-26** — `feature/chezmoi` converts the repo, the
+live `$HOME` was cut over with `chezmoi apply`, and `ZSW-CachyOSRebuild` was
+updated separately. Chezmoi v2.75.0 is installed (`extra/chezmoi`). This
+document records the target design, the file mapping, and the steps taken.
+
+## Implementation notes
+
+- `feature/freegames-plasmoid` was merged first (PR #12).
+- `tokyonight/extras/` was deleted; `nord/` was retired with the theme folders.
+- `common/obs-twitch-dock` / `common/obs-studio` build junk was removed and
+  purged from history with `git filter-repo` (backup bundle kept at
+  `/tmp/opencode/zsw-dotfiles-pre-filter.bundle`); rewritten branches and tags
+  were force-pushed.
+- Live drift adopted as canonical: fish (`00-xdg.fish`, live `bun.fish`),
+  `nvim/lazy-lock.json`, live KDE/plasma/GTKRC runtime files. Quickshell kept
+  the repo copy instead: the live QML was older (still referenced the deleted
+  `notify-icons.py`) while the repo had moved to the Rust `notify-icons` app.
+- Missing mapped targets adopted from repo-present content: `alacritty`
+  (from `monochrome/`), Flatpak `mpv`, live `.gtkrc-2.0`. `oh-my-posh` was
+  dropped (no source in either theme and absent live). Empty
+  `plasma/wallpapers` was skipped.
+- Theme-generated paths are excluded via `home/.chezmoiignore`; hybrid
+  Spicetify files remain managed seeds.
+- Open blocker: the theme system (`~/.config/themes`, `~/.local/lib/theme`,
+  `~/.local/bin/theme`) is still not captured in `ZSW-CachyOSRebuild` or live
+  `$HOME`, so fresh restores cannot regenerate the excluded theme outputs
+  until it is restored/captured.
+- Replaced the old `apply.sh` build step with
+  `home/run_onchange_after_zsw-build-apps.sh.tmpl`; `apply.sh` is now a thin
+  `chezmoi --source "$REPO" apply` shim.
 
 ## Goal
 

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Managed by chezmoi. Builds apps/* (Rust helpers) and installs each binary
+# into the operator's Quickshell scripts directories.
+# Hash comments below rerun this script when the app sources change.
+# notify-icons: {{ include "../apps/notify-icons/Cargo.toml" | sha256sum }}
+# notify-icons: {{ include "../apps/notify-icons/Cargo.lock" | sha256sum }}
+# notify-icons: {{ include "../apps/notify-icons/src/main.rs" | sha256sum }}
+set -euo pipefail
+
+REPO="{{ .chezmoi.workingTree }}"
+DEST="{{ .chezmoi.destDir }}"
+
+if ! command -v cargo >/dev/null 2>&1; then
+  echo "warn: cargo missing, apps not built" >&2
+  exit 0
+fi
+
+for app in "$REPO"/apps/*/; do
+  [[ -d "$app" ]] || continue
+  name="$(basename "$app")"
+  target="${XDG_CACHE_HOME:-$HOME/.cache}/zsw-dotfiles/$name"
+  if ( cd "$app" && CARGO_TARGET_DIR="$target" cargo build --release --quiet ); then
+    for scripts in "$DEST/.config/quickshell/ZSW-Quickshell"/*/scripts; do
+      [[ -d "$scripts" ]] && install -m755 "$target/release/$name" "$scripts/$name"
+    done
+  else
+    echo "warn: build failed: $name" >&2
+  fi
+done
