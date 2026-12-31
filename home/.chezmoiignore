@@ -4,6 +4,8 @@
 .config/fastfetch/config.jsonc
 .config/fish/fish_variables
 .config/nvim/lua/plugins/theme.lua
+# lazy.nvim rewrites the lockfile on plugin updates.
+.config/nvim/lazy-lock.json
 .config/gtk-3.0
 .config/gtk-4.0
 .local/share/color-schemes
