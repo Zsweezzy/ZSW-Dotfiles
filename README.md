@@ -28,7 +28,8 @@ Managed targets include:
 Not managed here: `~/.config/gtk-3.0`, `~/.config/gtk-4.0`,
 `~/.local/share/color-schemes`, `~/.config/kitty/current-theme.conf`,
 `~/.config/fastfetch/config.jsonc`, `~/.config/nvim/lua/plugins/theme.lua`,
-`~/.config/fish/fish_variables`, `~/.local/share/plasma/wallpapers`.
+`~/.config/nvim/lazy-lock.json`, `~/.config/fish/fish_variables`,
+`~/.local/share/plasma/wallpapers`.
 
 ## Usage
 
