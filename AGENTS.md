@@ -5,7 +5,7 @@ Chezmoi source state for one CachyOS desktop. Read this before touching files.
 ## Layout
 
 - `.chezmoiroot` contains `home`; the chezmoi source state is `home/`
-  (`dot_config/...`, `dot_local/...`, `dot_gtkrc-2.0`, `dot_spicetify/...`).
+  (`dot_config/...`, `dot_local/...`, `dot_spicetify/...`).
 - `home/.chezmoiignore` lists theme-generated and runtime paths that chezmoi
   must not manage.
 - `docs/` holds the migration record. It stays outside `home/`.
